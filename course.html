@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduManage Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #ddd;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px 16px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 6px;
+        }
+        .stat-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .course-card img {
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        footer {
+            background: #111;
+            color: #ccc;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">EduManage</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="course.html">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-primary btn-sm ms-2">Ram ▼</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-2 sidebar p-3">
+            <h5 class="fw-bold text-primary">Edu Track</h5>
+            <a class="active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a><i class="bi bi-book"></i> My Courses</a>
+            <a><i class="bi bi-calendar"></i> Schedule</a>
+            <a><i class="bi bi-clipboard-check"></i> Attendance</a>
+            <a><i class="bi bi-pencil-square"></i> Assignments</a>
+            <a><i class="bi bi-wallet2"></i> Finance Details</a>
+            <hr>
+            <a class="text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-md-10 p-4">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4>My Learnings</h4>
+                <input class="form-control w-25" placeholder="Search information">
+            </div>
+
+            <!-- STATS -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h6>In Progress</h6>
+                        <h4>4 Courses</h4>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h6>Completed</h6>
+                        <h4>12 Courses</h4>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h6>Certificates</h6>
+                        <h4>7 Earned</h4>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <h6>Hours Spent</h6>
+                        <h4>142h 30m</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTINUE LEARNING -->
+            <div class="stat-card mb-4">
+                <h5>Continue Learning</h5>
+                <div class="row align-items-center">
+                    <div class="col-md-3">
+                        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d"
+                             class="img-fluid rounded">
+                    </div>
+                    <div class="col-md-9">
+                        <h6 class="fw-bold mt-2">UI/UX Design</h6>
+                        <p class="text-muted">Advanced Prototyping in Figma</p>
+                        <div class="progress">
+                            <div class="progress-bar bg-primary" style="width:75%">75%</div>
+                        </div>
+                        <small class="text-muted">Module 3/8</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY COURSES -->
+            <h5 class="mb-3">My Courses</h5>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card course-card">
+                        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4" class="card-img-top">
+                        <div class="card-body">
+                            <span class="badge bg-primary">Development</span>
+                            <h6 class="mt-2">Full Stack Python Bootcamp</h6>
+                            <small>Dr. Angel Yu</small>
+                            <div class="progress mt-2">
+                                <div class="progress-bar" style="width:72%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card course-card">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984" class="card-img-top">
+                        <div class="card-body">
+                            <span class="badge bg-warning">Marketing</span>
+                            <h6 class="mt-2">Digital Marketing Masterclass</h6>
+                            <small>Dr. Angel Yu</small>
+                            <div class="progress mt-2">
+                                <div class="progress-bar bg-warning" style="width:55%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card course-card">
+                        <img src="https://images.unsplash.com/photo-1537432376769-00a5b44c5f7e" class="card-img-top">
+                        <div class="card-body">
+                            <span class="badge bg-success">Development</span>
+                            <h6 class="mt-2">React & Django Advanced</h6>
+                            <small>Dr. Angel Yu</small>
+                            <div class="progress mt-2">
+                                <div class="progress-bar bg-success" style="width:90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-5 p-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h6 class="fw-bold">EduManage</h6>
+                <p>Modern student management system.</p>
+            </div>
+            <div class="col-md-4">
+                <h6>Support</h6>
+                <a href="#">Help Center</a><br>
+                <a href="#">FAQs</a>
+            </div>
+            <div class="col-md-4">
+                <h6>Follow Us</h6>
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram ms-2"></i>
+                <i class="bi bi-twitter ms-2"></i>
+            </div>
+        </div>
+        <hr>
+        <p class="text-center mb-0">© 2025 EduManage. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

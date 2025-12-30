@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EduManage Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{background:#f4f6fb}
+.sidebar{
+  background:#fff;
+  min-height:100vh;
+  border-right:1px solid #ddd;
+}
+.sidebar a{
+  display:block;
+  padding:10px 15px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+.sidebar a.active,.sidebar a:hover{
+  background:#0d6efd;
+  color:#fff;
+  border-radius:6px;
+}
+.stat-card{
+  background:#fff;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 8px rgba(0,0,0,.05);
+}
+.progress{height:7px}
+.badge-sm{font-size:11px}
+footer{background:#111;color:#bbb}
+footer a{color:#bbb;text-decoration:none}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-primary px-3">
+  <span class="navbar-brand fw-bold">Comprehensive student management system</span>
+  <div class="d-flex align-items-center gap-3">
+    <a class="text-white text-decoration-none" href="index.html">Home</a>
+    <a class="text-white text-decoration-none fw-bold" href="dashboard.html">Dashboard</a>
+    <a class="text-white text-decoration-none" href="course.html">Courses</a>
+    <a class="text-white text-decoration-none" href="session.html">Sessions</a>
+    <a class="text-white text-decoration-none" href="event.html">Events</a>
+    <a class="text-white text-decoration-none" href="contact.html">Contact Us</a>
+    <a class="text-white text-decoration-none" href="aboutus.html">About Us</a>
+    <button class="btn btn-light btn-sm">Ravi ▼</button>
+  </div>
+</nav>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- SIDEBAR -->
+<div class="col-md-2 sidebar p-3">
+  <h6 class="fw-bold text-primary">Edu Track</h6>
+  <a class="active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+  <a><i class="bi bi-book"></i> My Courses</a>
+  <a><i class="bi bi-calendar"></i> Schedule</a>
+  <a><i class="bi bi-check2-square"></i> Attendance</a>
+  <a><i class="bi bi-pencil"></i> Assignments</a>
+  <a><i class="bi bi-cash"></i> Finance Details</a>
+  <a><i class="bi bi-award"></i> Exam & Grades</a>
+  <hr>
+  <a class="text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</div>
+
+<!-- CONTENT -->
+<div class="col-md-10 p-4">
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between mb-3">
+  <div>
+    <h5>Hello, Akash</h5>
+    <small class="text-muted">Here’s what’s happening with your studies today</small>
+  </div>
+  <input class="form-control w-25" placeholder="Search information">
+</div>
+
+<!-- STATS -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card text-center">
+    <h6>Courses in Progress</h6><h4>6</h4></div></div>
+  <div class="col-md-3"><div class="stat-card text-center">
+    <h6>Attendance Rate</h6><h4>85%</h4></div></div>
+  <div class="col-md-3"><div class="stat-card text-center">
+    <h6>CGPA</h6><h4>3.8</h4></div></div>
+  <div class="col-md-3"><div class="stat-card text-center">
+    <h6>Completed Tasks</h6><h4>12</h4></div></div>
+</div>
+
+<div class="row g-4">
+
+<!-- CURRENT COURSES -->
+<div class="col-md-8">
+<div class="stat-card mb-4">
+  <div class="d-flex justify-content-between">
+    <h6>Current Courses</h6>
+    <a class="text-primary small">View All</a>
+  </div>
+
+  <div class="mt-3">
+    <strong>Advanced Algorithms</strong>
+    <div class="progress mt-1">
+      <div class="progress-bar" style="width:75%"></div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <strong>Database Systems</strong>
+    <div class="progress mt-1">
+      <div class="progress-bar bg-success" style="width:70%"></div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <strong>User Interface Design</strong>
+    <div class="progress mt-1">
+      <div class="progress-bar bg-warning" style="width:78%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACADEMIC PERFORMANCE -->
+<div class="stat-card">
+  <h6>Academic Performance</h6>
+  <canvas id="performanceChart"></canvas>
+</div>
+</div>
+
+<!-- RIGHT COLUMN -->
+<div class="col-md-4">
+
+<!-- TODAY SCHEDULE -->
+<div class="stat-card mb-4">
+  <h6>Today’s Schedule</h6>
+  <ul class="list-unstyled small">
+    <li>📘 09:00 - Advanced Algorithms</li>
+    <li>🧪 11:00 - Database Lab</li>
+    <li>🍴 01:00 - Lunch Break</li>
+  </ul>
+</div>
+
+<!-- ASSIGNMENTS -->
+<div class="stat-card bg-primary text-white">
+  <h6>Assignments Due</h6>
+  <div class="bg-white text-dark rounded p-2 mb-2">
+    <strong>Algorithm Analysis Report</strong>
+    <span class="badge bg-danger badge-sm">High</span><br>
+    <button class="btn btn-primary btn-sm mt-1">Submit now</button>
+  </div>
+  <div class="bg-white text-dark rounded p-2">
+    <strong>UX Case Study</strong>
+    <span class="badge bg-warning badge-sm">Medium</span>
+  </div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="p-4 mt-4">
+<div class="container">
+<div class="row">
+  <div class="col-md-4">
+    <h6>EduManage</h6>
+    <p>Modern student management system</p>
+  </div>
+  <div class="col-md-4">
+    <h6>Support</h6>
+    <a>Help Center</a><br>
+    <a>FAQs</a>
+  </div>
+  <div class="col-md-4">
+    <h6>Follow Us</h6>
+    <i class="bi bi-facebook"></i>
+    <i class="bi bi-instagram ms-2"></i>
+    <i class="bi bi-twitter ms-2"></i>
+  </div>
+</div>
+<hr>
+<p class="text-center">© 2025 EduManage. All rights reserved.</p>
+</div>
+</footer>
+
+<!-- JS -->
+<script>
+new Chart(document.getElementById("performanceChart"),{
+  type:'line',
+  data:{
+    labels:['Jan','Feb','Mar','Apr','May','Jun'],
+    datasets:[{
+      data:[3.1,3.3,3.0,3.4,3.6,3.8],
+      borderColor:'#0d6efd',
+      tension:.4
+    }]
+  },
+  options:{plugins:{legend:{display:false}}}
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
